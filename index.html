@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Task Manager Secure</title>
+
+  <!-- Fuente moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Bootstrap -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  >
+
+  <!-- Estilos propios separados -->
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+
+<body>
+
+  <div class="app-shell">
+
+    <!-- NAVBAR -->
+    <nav class="navbar glass-navbar navbar-dark sticky-top">
+      <div class="container py-2">
+        <span class="navbar-brand mb-0 h1 d-flex align-items-center">
+          <span class="brand-dot"></span>
+          Task Manager Secure
+        </span>
+
+        <span id="sessionInfo" class="session-pill">
+          No autenticado
+        </span>
+      </div>
+    </nav>
+
+    <main class="container py-4 py-md-5">
+
+      <!-- HERO -->
+      <section class="mb-5">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-9">
+            <span class="secure-badge mb-3">
+              🔐 JWT · RBAC · Frontend Seguro
+            </span>
+
+            <h1 class="hero-title display-4 mb-3">
+              Panel seguro para gestión de tareas
+            </h1>
+
+            <p class="hero-subtitle fs-5 mb-0">
+              Frontend conectado al backend con autenticación JWT, control por roles,
+              validaciones del lado cliente y renderizado seguro del DOM.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- MENSAJES -->
+      <div id="message" class="alert hidden section-spacing"></div>
+
+      <!-- LOGIN -->
+      <section id="loginSection" class="section-spacing">
+        <div class="row justify-content-center">
+          <div class="col-lg-6">
+            <div class="app-card">
+              <div class="app-card-header">
+                <div>
+                  <h4 class="app-card-title">Iniciar sesión</h4>
+                  <p class="app-card-subtitle">
+                    Ingresá con un usuario de prueba para recibir el JWT.
+                  </p>
+                </div>
+              </div>
+
+              <div class="app-card-body">
+                <div class="mb-3">
+                  <label for="username" class="form-label fw-bold">Usuario</label>
+                  <input
+                    type="text"
+                    id="username"
+                    class="form-control"
+                    placeholder="admin / manager / employee"
+                    autocomplete="username"
+                  >
+                </div>
+
+                <div class="mb-3">
+                  <label for="password" class="form-label fw-bold">Contraseña</label>
+                  <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="1234"
+                    autocomplete="current-password"
+                  >
+                </div>
+
+                <button id="loginBtn" class="btn btn-primary w-100">
+                  Iniciar sesión
+                </button>
+
+                <hr>
+
+                <div class="row g-2">
+                  <div class="col-md-4">
+                    <div class="stat-card">
+                      <div class="stat-label">Admin</div>
+                      <p class="mb-0 fw-bold">admin / 1234</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="stat-card">
+                      <div class="stat-label">Manager</div>
+                      <p class="mb-0 fw-bold">manager / 1234</p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <div class="stat-card">
+                      <div class="stat-label">Employee</div>
+                      <p class="mb-0 fw-bold">employee / 1234</p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-muted small mt-3 mb-0">
+                  El token no se muestra en pantalla para no exponer información sensible.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboardSection" class="hidden">
+
+        <!-- ESTADÍSTICAS -->
+        <section class="section-spacing">
+          <div class="row g-3">
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Tareas visibles</div>
+                <p id="taskCount" class="stat-value">0</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Comentarios</div>
+                <p id="commentCount" class="stat-value">0</p>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="stat-card">
+                <div class="stat-label">Rol actual</div>
+                <p id="roleLabel" class="stat-value fs-4">-</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="row g-4 section-spacing">
+
+          <!-- ENDPOINTS PROTEGIDOS -->
+          <div class="col-lg-5">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <div>
+                  <h4 class="app-card-title">Rutas protegidas</h4>
+                  <p class="app-card-subtitle">
+                    Demostración de JWT y RBAC.
+                  </p>
+                </div>
+              </div>
+
+              <div class="app-card-body">
+                <div class="d-grid gap-2">
+                  <button id="profileBtn" class="btn btn-success">
+                    Ver perfil
+                  </button>
+
+                  <button id="adminBtn" class="btn btn-warning">
+                    Probar endpoint Admin
+                  </button>
+
+                  <button id="managerBtn" class="btn btn-secondary">
+                    Probar endpoint Manager
+                  </button>
+
+                  <button id="logoutBtn" class="btn btn-outline-danger">
+                    Cerrar sesión
+                  </button>
+                </div>
+
+                <hr>
+
+                <p class="text-muted small mb-2">
+                  Resultado de la última petición:
+                </p>
+
+                <pre id="apiResult" class="api-result">Esperando acción...</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- CREAR TAREA -->
+          <div class="col-lg-7">
+            <div class="app-card h-100">
+              <div class="app-card-header">
+                <div>
+                  <h4 class="app-card-title">Crear tarea</h4>
+                  <p class="app-card-subtitle">
+                    El backend permite crear solo a admin y manager.
+                  </p>
+                </div>
+
+                <span class="role-badge role-manager">
+                  RBAC
+                </span>
+              </div>
+
+              <div class="app-card-body">
+                <div class="mb-3">
+                  <label for="title" class="form-label fw-bold">Título</label>
+                  <input
+                    id="title"
+                    class="form-control"
+                    placeholder="Ej: Revisar documentación"
+                  >
+                </div>
+
+                <div class="mb-3">
+                  <label for="desc" class="form-label fw-bold">Descripción</label>
+                  <textarea
+                    id="desc"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Ej: Validar que el frontend consuma correctamente los endpoints protegidos."
+                  ></textarea>
+                </div>
+
+                <button id="createTaskBtn" class="btn btn-primary">
+                  Crear tarea
+                </button>
+
+                <p class="text-muted small mt-3 mb-0">
+                  Si un employee intenta crear una tarea, el backend devuelve error 403.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- BUSCADOR -->
+        <section class="section-spacing">
+          <div class="app-card">
+            <div class="app-card-header">
+              <div>
+                <h4 class="app-card-title">Buscar tareas</h4>
+                <p class="app-card-subtitle">
+                  Búsqueda validada en frontend y backend.
+                </p>
+              </div>
+
+              <button id="loadTasksBtn" class="btn btn-primary">
+                Cargar todas
+              </button>
+            </div>
+
+            <div class="app-card-body">
+              <div class="row g-2">
+                <div class="col-md-9">
+                  <input
+                    id="search"
+                    class="form-control"
+                    placeholder="Buscar por título. Solo letras, números y espacios."
+                  >
+                </div>
+
+                <div class="col-md-3">
+                  <button id="searchTasksBtn" class="btn btn-dark w-100">
+                    Buscar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LISTADO DE TAREAS -->
+        <section class="section-spacing">
+          <div class="app-card">
+            <div class="app-card-header">
+              <div>
+                <h4 class="app-card-title">Listado de tareas</h4>
+                <p class="app-card-subtitle">
+                  Renderizado seguro usando createElement y textContent.
+                </p>
+              </div>
+            </div>
+
+            <div class="app-card-body">
+              <div id="tasks"></div>
+            </div>
+          </div>
+        </section>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- DOMPurify para sanitizar datos del frontend -->
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.8/purify.min.js"
+    defer>
+  </script>
+
+  <!-- Lógica del frontend -->
+  <script src="./js/app.js" defer></script>
+
+</body>
+</html>
